@@ -1,0 +1,10 @@
+Fedora SilverBlue
+Sofware Update
+Fedora thirdparty enable
+Extensions all 
+
+
+
+
+GÜVENLİK
+XSS, SQL injection, CSRF
