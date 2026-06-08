@@ -1,0 +1,27 @@
+Identify the disk
+lsblk
+Suppose your Fedora disk is /dev/sda.
+
+
+Clone with dd  
+Or to an image file:
+sudo dd if=/dev/sda of=/mnt/backup/fedora.img bs=64K status=progress
+
+Compress the image (optional):
+sudo dd if=/dev/sda bs=64K status=progress | gzip > /mnt/backup/fedora.img.gz
+
+Reverse the process:
+Find the device name (e.g., /dev/sda). ⚠️ Double‑check carefully — restoring will overwrite everything on that disk.
+Unmount the target disk  
+sudo umount /dev/sda*
+gunzip -c /mnt/backup/fedora.img.gz | sudo dd of=/dev/sda bs=64K status=progress
+or
+zcat /mnt/backup/fedora.img.gz | sudo dd of=/dev/sda bs=64K status=progress
+
+Sync and verify  
+After the copy finishes:
+sync
+Then check the partition table:
+sudo fdisk -l /dev/sda
+
+Reboot  
